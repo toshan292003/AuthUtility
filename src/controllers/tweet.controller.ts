@@ -1,18 +1,9 @@
 import * as httpStatus from "http-status";
 import Tweet from "../models/tweet.model";
 import { IUser } from "../models/user.model";
-import {
-  deleteTweetbyId,
-  getTweetById,
-  getUserTweets,
-  likeTweet,
-  saveMultipleTweets,
-  saveTweet,
-  unlikeTweet,
-  updateTweetMessageById,
-} from "../services/tweet.service";
+import { deleteTweetbyId, getTweetById, getUserTweets, likeTweet, saveMultipleTweets, saveTweet, unlikeTweet, updateTweetMessageById, } from "../services/tweet.service";
 import catchAsync from "../utils/catchAsync";
-
+  
 const createTweet = catchAsync(async (req, res) => {
   const {
     user,
@@ -23,24 +14,12 @@ const createTweet = catchAsync(async (req, res) => {
 
   const IS_THREAD = body.length > 1;
 
-  const savePayload = {
-    message: sortedTweets[0].message,
-    user: user._id,
-    isThread: IS_THREAD,
-    isParent: IS_THREAD ? true : false,
-  };
+  const savePayload = { message: sortedTweets[0].message, user: user._id, isThread: IS_THREAD, isParent: IS_THREAD ? true : false, };
   const parentTweet = await saveTweet(savePayload);
 
   if (IS_THREAD) {
     const threads = sortedTweets.splice(0, 1).map((tweet, index) => {
-      return {
-        message: tweet.message,
-        user: user._id,
-        isThread: true,
-        isParent: false,
-        tweetIndex: index + 1,
-        parentTweet: parentTweet._id,
-      };
+      return { message: tweet.message, user: user._id, isThread: true, isParent: false, tweetIndex: index + 1, parentTweet: parentTweet._id, };
     });
 
     await saveMultipleTweets(threads);
@@ -226,12 +205,4 @@ const getUserFeed = catchAsync(async (req, res) => {
   res.status(httpStatus.OK).send({ data: tweets, total, page });
 });
 
-export {
-  createTweet,
-  getTweet,
-  deleteTweet,
-  getUserTweet,
-  updateTweet,
-  handleTweetLikeStatus,
-  getUserFeed,
-};
+export { createTweet, getTweet, deleteTweet, getUserTweet, updateTweet, handleTweetLikeStatus, getUserFeed, };

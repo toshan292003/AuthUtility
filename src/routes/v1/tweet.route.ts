@@ -1,12 +1,5 @@
 import express from "express";
-import {
-  createTweet,
-  deleteTweet,
-  getUserFeed,
-  getUserTweet,
-  handleTweetLikeStatus,
-  updateTweet,
-} from "../../controllers/tweet.controller";
+import { createTweet, deleteTweet, getUserFeed, getUserTweet, handleTweetLikeStatus, updateTweet, } from "../../controllers/tweet.controller";
 import auth from "../../middlewares/auth";
 import validate from "../../middlewares/validate";
 import * as tweetValidations from "../../validations/tweet.validation";
